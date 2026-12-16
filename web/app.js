@@ -1,82 +1,81 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+"use strict";
+/*
+ * Tampilan web penjadwal tugas.
+ * Perhitungan jadwal TIDAK dilakukan di sini: setiap perubahan data dikirim ke
+ * POST /api/jadwal (server_gui.py), yang memanggil fungsi dari perhitungan_algoritma.py.
+ * Data tugas disimpan di localStorage browser.
+ */
+
+// ===================================================================== konstanta
+const KUNCI = "penjadwal-tugas-v1";
+const WARNA = ["#F2B566", "#7CC49A", "#EE9A90", "#B39BE3", "#82B8E6", "#E9C552", "#E89BC5", "#8FC9C4"];
+const EMOJI = ["📚", "🧪", "💻", "🎯", "🌱", "📝", "🎨", "🏃", "💼", "🎵", "🧮", "📖", "🗂️", "🎤", "🧠", "☕", "", "", "", "", "", "", "", "", ""];
+const TAG_AWAL = [
+  { id: "kuliah", nama: "Kuliah", ikon: "📚", c: 0 },
+  { id: "praktikum", nama: "Praktikum", ikon: "🧪", c: 1 },
+  { id: "proyek", nama: "Proyek", ikon: "💻", c: 2 },
+  { id: "organisasi", nama: "Organisasi", ikon: "🎯", c: 3 },
+  { id: "pribadi", nama: "Pribadi", ikon: "🌱", c: 4 },
+];
+const METODE = [
+  { id: "referensi", nama: "Skor urgensi", e: "⭐", c: 0,
+    ket: "Mengambil tugas berskor urgensi tertinggi yang masih muat di sisa waktu. Tenggat tidak diperiksa, jadi tugas bisa terlambat." },
+  { id: "edf", nama: "EDF", e: "⏰", c: 4,
+    ket: "Mendahulukan tenggat terdekat dan melewati tugas yang akan terlambat." },
+  { id: "rasio", nama: "Rasio w/p", e: "⚖️", c: 1,
+    ket: "Mendahulukan prioritas per jam terbesar, dan hanya menerima tugas jika semua tugas terpilih tetap selesai tepat waktu." },
+];
+/* emoji -> ikon PNG kartun (assets/ikon). Data tetap menyimpan emoji supaya data lama tetap terbaca. */
+const IKON = { "📚": "buku", "🧪": "tabung", "💻": "laptop", "🎯": "target", "🌱": "tunas", "📝": "catatan", "🎨": "palet", "🏃": "sepatu", "💼": "tas", "🎵": "musik", "🧮": "sempoa", "📖": "buku-buka", "🗂️": "folder", "🎤": "mik", "🧠": "otak", "☕": "kopi", "⭐": "bintang", "⏰": "weker", "⚖️": "timbangan", "📌": "pin", "☰": "menu", "🔍": "cari", "🔎": "cari", "⏱️": "stopwatch", "📅": "kalender", "📊": "grafik", "📋": "papan", "🚨": "sirene", "⏳": "jam-pasir", "☑": "centang", "⚠": "peringatan", "🌤️": "cerah", "🎉": "pesta", "🏆": "piala", "🗑": "sampah", "▶": "mainkan", "": "naga-1", "": "naga-2", "": "naga-3", "": "naga-4", "": "naga-5", "": "naga-6", "": "naga-7", "": "naga-8", "": "naga-9" };
+const POLA_IKON = new RegExp(Object.keys(IKON).sort((a, b) => b.length - a.length).join("|"), "gu");
+const ic = (e) => IKON[e] ? `<img class="ico" src="assets/ikon/${IKON[e]}.png" alt="" draggable="false">` : esc(e);
+const ikonkan = (html) => html.replace(POLA_IKON, (e) => ic(e));
+const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+const BLN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+const HARI = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
+const NAV_WARNA = { tugas: 0, jadwal: 1, kalender: 4, statistik: 3 };
+
+// ===================================================================== util
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"']/g, (ch) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+const uid = () => Math.random().toString(36).slice(2, 10);
+const salin = (o) => JSON.parse(JSON.stringify(o));
+
+const hariIni = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const dariIso = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const tambahHari = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const selisih = (s) => Math.round((dariIso(s) - hariIni()) / 864e5);
+/* D untuk backend: tenggat akhir hari itu. Hari ini = 1 hari, besok = 2 hari, lewat = 0. */
+const nilaiD = (t) => { const d = selisih(t.due); return d < 0 ? 0 : d + 1; };
+function fmtTgl(s) {
+  const d = selisih(s);
+  if (d === 0) return "Hari ini";
+  if (d === 1) return "Besok";
+  if (d === -1) return "Kemarin";
+  const x = dariIso(s);
+  return `${x.getDate()} ${BLN[x.getMonth()]}`;
+}
+
+// ===================================================================== state
+function contoh() {
+  const tg = (n) => iso(tambahHari(hariIni(), n));
+  return {
+    tasks: [
+      /* sama dengan screenshot pengujian di laporan (Tabel 2): H = 24 jam, c = 6 jam/hari */
+      /* tenggat D hari dari sekarang = tanggal hari ini + (D - 1), lihat nilaiD */
+      { id: uid(), nama: "Responsi Metnum", p: 4, w: 6, due: tg(1), tag: "kuliah", sub: [], done: false },
+      { id: uid(), nama: "Belajar sql", p: 2, w: 3, due: tg(0), tag: "kuliah", sub: [], done: false },
+      { id: uid(), nama: "Projek PBO", p: 12, w: 8, due: tg(4), tag: "proyek", sub: [], done: false },
+      { id: uid(), nama: "Makalah DAA", p: 8, w: 9, due: tg(6), tag: "kuliah", sub: [], done: false },
+    ],
+    tags: salin(TAG_AWAL),
+    H: 24, c: 6, theme: "dark", temaV: 2, metode: "rasio",
+    t: 0, tTgl: iso(hariIni()),   // jam yang sudah terpakai hari ini (Fitur 2)
+  };
+}
 
 
 
