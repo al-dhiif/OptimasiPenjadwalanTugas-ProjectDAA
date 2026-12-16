@@ -82,29 +82,29 @@ Dimana:
   <tr>
     <td align="center" width="33%">
       <b>Tugas</b><br/><sub>Rekomendasi dan daftar tugas</sub><br/><br/>
-      <img src="Screenshots/light_tugas.png" alt="Tugas (mode terang)" width="220"/>
+      <img src="Screenshots/light_tugas.png" alt="Tugas (mode terang)" width="100"/>
     </td>
     <td align="center" width="33%">
       <b>Jadwal</b><br/><sub>Perbandingan strategi</sub><br/><br/>
-      <img src="Screenshots/light_jadwal.png" alt="Jadwal (mode terang)" width="220"/>
+      <img src="Screenshots/light_jadwal.png" alt="Jadwal (mode terang)" width="100"/>
     </td>
     <td align="center" width="33%">
       <b>Ringkasan Mingguan</b><br/><sub>Jam dan prioritas per minggu</sub><br/><br/>
-      <img src="Screenshots/light_ringkasan.png" alt="Ringkasan Mingguan (mode terang)" width="220"/>
+      <img src="Screenshots/light_ringkasan.png" alt="Ringkasan Mingguan (mode terang)" width="100"/>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
       <b>Kalender</b><br/><sub>Tenggat dan hari pengerjaan</sub><br/><br/>
-      <img src="Screenshots/light_kalender.png" alt="Kalender (mode terang)" width="220"/>
+      <img src="Screenshots/light_kalender.png" alt="Kalender (mode terang)" width="100"/>
     </td>
     <td align="center" width="33%">
       <b>Statistik</b><br/><sub>Progres dan beban tugas</sub><br/><br/>
-      <img src="Screenshots/light_statistik.png" alt="Statistik (mode terang)" width="220"/>
+      <img src="Screenshots/light_statistik.png" alt="Statistik (mode terang)" width="100"/>
     </td>
     <td align="center" width="33%">
       <b>Formulir Tugas</b><br/><sub>Tambah atau ubah tugas</sub><br/><br/>
-      <img src="Screenshots/light_form.png" alt="Formulir Tugas (mode terang)" width="220"/>
+      <img src="Screenshots/light_form.png" alt="Formulir Tugas (mode terang)" width="100"/>
     </td>
   </tr>
 </table>
@@ -119,29 +119,29 @@ Dimana:
   <tr>
     <td align="center" width="33%">
       <b>Tugas</b><br/><sub>Rekomendasi dan daftar tugas</sub><br/><br/>
-      <img src="Screenshots/dark_tugas.png" alt="Tugas (mode gelap)" width="220"/>
+      <img src="Screenshots/dark_tugas.png" alt="Tugas (mode gelap)" width="100"/>
     </td>
     <td align="center" width="33%">
       <b>Jadwal</b><br/><sub>Perbandingan strategi</sub><br/><br/>
-      <img src="Screenshots/dark_jadwal.png" alt="Jadwal (mode gelap)" width="220"/>
+      <img src="Screenshots/dark_jadwal.png" alt="Jadwal (mode gelap)" width="100"/>
     </td>
     <td align="center" width="33%">
       <b>Ringkasan Mingguan</b><br/><sub>Jam dan prioritas per minggu</sub><br/><br/>
-      <img src="Screenshots/dark_ringkasan.png" alt="Ringkasan Mingguan (mode gelap)" width="220"/>
+      <img src="Screenshots/dark_ringkasan.png" alt="Ringkasan Mingguan (mode gelap)" width="100"/>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
       <b>Kalender</b><br/><sub>Tenggat dan hari pengerjaan</sub><br/><br/>
-      <img src="Screenshots/dark_kalender.png" alt="Kalender (mode gelap)" width="220"/>
+      <img src="Screenshots/dark_kalender.png" alt="Kalender (mode gelap)" width="100"/>
     </td>
     <td align="center" width="33%">
       <b>Statistik</b><br/><sub>Progres dan beban tugas</sub><br/><br/>
-      <img src="Screenshots/dark_statistik.png" alt="Statistik (mode gelap)" width="220"/>
+      <img src="Screenshots/dark_statistik.png" alt="Statistik (mode gelap)" width="100"/>
     </td>
     <td align="center" width="33%">
       <b>Formulir Tugas</b><br/><sub>Tambah atau ubah tugas</sub><br/><br/>
-      <img src="Screenshots/dark_form.png" alt="Formulir Tugas (mode gelap)" width="220"/>
+      <img src="Screenshots/dark_form.png" alt="Formulir Tugas (mode gelap)" width="100"/>
     </td>
   </tr>
 </table>
