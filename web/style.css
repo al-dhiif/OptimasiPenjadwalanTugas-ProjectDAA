@@ -323,3 +323,116 @@ input, select { font: inherit; color: inherit; }
 .legend div { display: flex; align-items: center; gap: 8px; }
 .legend i { width: 12px; height: 12px; border-radius: 4px; background: var(--k); flex: none; }
 .legend span { margin-left: auto; color: var(--muted); }
+/* ===================== Kalender ===================== */
+.calhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.calhead b { font-size: 16px; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal .wd { text-align: center; font-size: 11px; font-weight: 800; color: var(--muted); padding-bottom: 4px; }
+.cal .d { aspect-ratio: 1 / 1.08; border-radius: 12px; display: flex; flex-direction: column;
+  align-items: center; padding-top: 5px; gap: 3px; font-size: 13px; font-weight: 800;
+  transition: background .2s var(--ease), transform .2s var(--ease); position: relative; }
+.cal .d:hover { background: var(--surface); }
+.cal .d.out { color: var(--muted); opacity: .45; }
+.cal .d.today { color: var(--accent); }
+.cal .d.today::after { content: ""; position: absolute; bottom: 4px; width: 14px; height: 3px;
+  border-radius: 2px; background: var(--accent); }
+.cal .d.sel { background: var(--text); color: var(--bg); }
+.cal .d.sel.today::after { background: var(--bg); }
+.cal .dots { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; max-width: 30px; }
+.cal .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--k); }
+.cal .work { width: 70%; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--ok) 70%, transparent); }
+.calkey { display: flex; gap: 14px; font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 10px; }
+.calkey i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #F2B566; margin-right: 5px; }
+.calkey i.w { width: 14px; height: 4px; border-radius: 2px; background: var(--ok); vertical-align: middle; }
+
+/* ===================== Sheet (form bawah) ===================== */
+.scrim { position: fixed; inset: 0; background: rgba(30, 20, 10, .35); opacity: 0; pointer-events: none;
+  transition: opacity .3s var(--ease); z-index: 20; backdrop-filter: blur(2px); }
+.scrim.on { opacity: 1; pointer-events: auto; }
+.sheet { position: fixed; z-index: 21; left: 50%; bottom: 0; width: min(460px, 100%);
+  transform: translate(-50%, 105%); background: var(--card); border-radius: 26px 26px 0 0;
+  padding: 10px 20px 24px; max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow-lg);
+  visibility: hidden; transition: transform .42s var(--ease), visibility 0s linear .42s; }
+.sheet.on { transform: translate(-50%, 0); visibility: visible; transition: transform .42s var(--ease); }
+.sheet .grip { width: 44px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 14px; }
+.sheet h2 { margin: 0 0 14px; font-size: 18px; display: flex; align-items: center; justify-content: space-between; }
+.f { margin-bottom: 14px; }
+.f > label { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+.in { width: 100%; height: 46px; border-radius: 14px; border: 2px solid transparent; background: var(--surface);
+  padding: 0 14px; font-size: 15px; outline: 0; transition: border-color .2s; }
+.in:focus { border-color: var(--k, #F2B566); }
+.in.err { border-color: var(--late); animation: geleng .3s; }
+@keyframes geleng { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.step { display: flex; align-items: center; background: var(--surface); border-radius: 14px; height: 46px; }
+.step button { width: 42px; height: 100%; font-size: 20px; font-weight: 800; border-radius: 14px; }
+.step button:active { background: var(--line); }
+.step input { flex: 1; width: 0; text-align: center; border: 0; background: none; outline: 0;
+  font-size: 16px; font-weight: 800; }
+.tagpick { display: flex; flex-wrap: wrap; gap: 8px; }
+.tagpick button { display: flex; align-items: center; gap: 6px; padding: 7px 12px 7px 8px;
+  border-radius: 20px; background: var(--surface); font-weight: 800; font-size: 13px;
+  border: 2px solid transparent; transition: all .2s var(--ease); }
+.tagpick button i { width: 24px; height: 24px; border-radius: 50%; background: var(--k);
+  display: grid; place-items: center; font-style: normal; font-size: 13px; }
+.tagpick button.on { background: var(--l); border-color: var(--k); }
+.range { display: flex; align-items: center; gap: 12px; }
+.range input { flex: 1; accent-color: var(--accent); height: 28px; }
+.range b { min-width: 42px; text-align: center; background: var(--accent-soft); color: var(--accent);
+  border-radius: 10px; padding: 4px 0; }
+.quick { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.quick button { padding: 5px 11px; border-radius: 10px; background: var(--surface); font-size: 12px; font-weight: 800; }
+.quick button:active { transform: scale(.94); }
+.subed { display: grid; gap: 6px; }
+.subed .r { display: flex; gap: 6px; }
+.subed .r .in { height: 40px; font-size: 14px; }
+.subed .r button { width: 40px; border-radius: 12px; background: var(--surface); font-weight: 900; }
+.acts { display: flex; gap: 10px; margin-top: 18px; }
+.btn { flex: 1; height: 48px; border-radius: 16px; font-weight: 900; font-size: 15px;
+  transition: transform .15s var(--ease), filter .2s; }
+.btn:active { transform: scale(.96); }
+.btn.pri { background: var(--accent); color: #fff; }
+.btn.sec2 { background: var(--surface); }
+.btn.del { flex: none; width: 48px; background: var(--late-soft); color: var(--late); font-size: 18px; }
+.opt { display: flex; align-items: center; justify-content: space-between; padding: 12px 0;
+  border-bottom: 1px solid var(--line); font-weight: 700; font-size: 14px; }
+.opt:last-child { border-bottom: 0; }
+.opt small { display: block; color: var(--muted); font-weight: 600; font-size: 12px; }
+.sw { width: 50px; height: 30px; border-radius: 15px; background: var(--line); position: relative;
+  transition: background .25s var(--ease); flex: none; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+  background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.2); transition: transform .25s var(--ease); }
+.sw.on { background: var(--ok); }
+.sw.on::after { transform: translateX(20px); }
+.lnk { padding: 8px 14px; border-radius: 12px; background: var(--surface); font-weight: 800; font-size: 13px; }
+.lnk.red { background: var(--late-soft); color: var(--late); }
+.emojis { display: flex; flex-wrap: wrap; gap: 6px; }
+.emojis button { width: 40px; height: 40px; border-radius: 12px; background: var(--surface); font-size: 19px;
+  border: 2px solid transparent; }
+.emojis button.on { border-color: var(--text); }
+.swatch { display: flex; gap: 8px; flex-wrap: wrap; }
+.swatch button { width: 32px; height: 32px; border-radius: 50%; background: var(--k);
+  border: 3px solid transparent; transition: transform .2s; }
+.swatch button.on { border-color: var(--text); transform: scale(1.1); }
+
+/* ===================== Toast ===================== */
+.toast { position: fixed; z-index: 30; left: 50%; bottom: 96px; transform: translate(-50%, 30px);
+  opacity: 0; pointer-events: none; background: var(--text); color: var(--bg); border-radius: 16px;
+  padding: 12px 14px 12px 18px; display: flex; gap: 14px; align-items: center; font-weight: 700;
+  font-size: 14px; box-shadow: var(--shadow-lg); transition: all .35s var(--ease); white-space: nowrap; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast button { color: #F2B566; font-weight: 900; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ikon PNG kartun pengganti emoji */
+.ico { width: 1.25em; height: 1.25em; display: inline-block; vertical-align: -.27em;
+  object-fit: contain; pointer-events: none; user-select: none; }
+.chip .ico { width: 1.3em; height: 1.3em; vertical-align: -.3em; margin-right: 1px; }
+.avatar .ico, .bub .ico, .seg button .e .ico { width: 1.35em; height: 1.35em; }
+.iconbtn .ico { width: 1.25em; height: 1.25em; }
+.empty .big .ico { width: 64px; height: 64px; }
+.bottomnav .ni .ico { width: 1.3em; height: 1.3em; display: block; }
+.emojis button .ico { width: 1.4em; height: 1.4em; }

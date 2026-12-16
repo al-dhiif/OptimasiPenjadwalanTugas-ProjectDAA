@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40">
+  <!-- awan tempat naga bertengger -->
+  <g fill="#ffffff" stroke="#d9e4f0" stroke-width="2">
+    <path d="M14 34 C4 34 2 22 12 20 C12 10 26 6 33 14 C38 4 56 4 60 15 C66 8 80 9 82 18 C88 10 104 10 106 20 C112 12 128 13 130 22 C140 18 156 22 154 32 C153 36 148 36 146 36 L16 36 Z"/>
+  </g>
+  <ellipse cx="80" cy="35" rx="66" ry="3" fill="#eef3f9"/>
+</svg>
