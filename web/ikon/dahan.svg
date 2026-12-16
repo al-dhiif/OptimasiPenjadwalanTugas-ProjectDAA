@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 30">
+  <!-- dahan kayu tempat naga bertengger -->
+  <path d="M4 18 C30 12, 60 20, 90 15 S135 12, 146 16" fill="none" stroke="#7a4e2d" stroke-width="9" stroke-linecap="round"/>
+  <path d="M4 18 C30 12, 60 20, 90 15 S135 12, 146 16" fill="none" stroke="#a06a3f" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+  <path d="M112 14 C118 6, 126 4, 134 6" fill="none" stroke="#7a4e2d" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="136" cy="6" rx="8" ry="4" fill="#7cc49a" transform="rotate(-20 136 6)"/>
+  <ellipse cx="22" cy="24" rx="8" ry="4" fill="#7cc49a" transform="rotate(25 22 24)"/>
+  <ellipse cx="34" cy="25" rx="6" ry="3" fill="#5faa7e" transform="rotate(10 34 25)"/>
+</svg>
